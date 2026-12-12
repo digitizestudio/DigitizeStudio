@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build
+/.next/
+/out/
+
+# Local environment secrets (NEVER commit Gmail App Password)
+.env
+.env.local
+.env.*.local
+
+# OS & logs
+.DS_Store
+*.log
