@@ -169,7 +169,7 @@ export default function HomePage() {
             <p className="t-body" style={{ margin: 0, color: "var(--color-ink-70)", maxWidth: "56rem" }}>
               Digitize Studio unites senior media buyers, CRO experimenters, SEO strategists, and first-party analytics engineers into one accountable growth unit. Every dollar of spend is tied directly to contribution margin and verified CRM revenue.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+            <div className="cta-row">
               <Button
                 variant="primary"
                 rightLabel="FREE AUDIT"
@@ -570,6 +570,7 @@ export default function HomePage() {
                   ].map(([title, desc]) => (
                     <div
                       key={title}
+                      className="track-spec-row"
                       style={{
                         display: "grid",
                         gridTemplateColumns: "16rem 1fr",
@@ -633,6 +634,7 @@ export default function HomePage() {
                   ].map(([title, desc]) => (
                     <div
                       key={title}
+                      className="track-spec-row"
                       style={{
                         display: "grid",
                         gridTemplateColumns: "16rem 1fr",
@@ -894,7 +896,7 @@ export default function HomePage() {
             <p className="t-body-sm" style={{ color: "var(--color-ink-70)", marginTop: "1rem", maxWidth: "40rem", lineHeight: 1.55 }}>
               Direct answers on channel coverage, 100% ad account ownership, and fixed sprints vs. monthly retainers.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "2rem" }}>
+            <div className="cta-row" style={{ marginTop: "2rem" }}>
               <Button
                 variant="secondary"
                 onClick={() =>
@@ -1032,8 +1034,10 @@ export default function HomePage() {
         }
         @media (max-width: 640px) {
           .process-grid,
-          .pricing-compare-grid {
+          .pricing-compare-grid,
+          .track-spec-row {
             grid-template-columns: 1fr !important;
+            gap: 0.4rem !important;
           }
         }
       `}</style>

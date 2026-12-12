@@ -58,6 +58,7 @@ export function Header() {
     bottleneck: "High CPA / Ad Fatigue",
     name: "",
     email: "",
+    message: "",
     day: BOOKING_DAYS[1],
     slot: BOOKING_SLOTS[1],
   });
@@ -110,6 +111,7 @@ export function Header() {
           website: form.website,
           budget: form.spend,
           bottleneck: form.bottleneck,
+          message: form.message,
           bookingDay: form.day,
           bookingSlot: form.slot,
           referenceSubject: inquiryContext.subject,
@@ -457,6 +459,17 @@ export function Header() {
                       placeholder="you@company.com"
                       value={form.email}
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                    />
+                  </label>
+
+                  <label style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                    <span className="t-eyebrow" style={{ color: "var(--color-ink)" }}>MESSAGE / NOTES</span>
+                    <textarea
+                      className="field-textarea"
+                      style={{ minHeight: "8.8rem" }}
+                      placeholder="Share your target ROAS/CAC, active ad platforms, or anything specific you want us to inspect..."
+                      value={form.message}
+                      onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                     />
                   </label>
 

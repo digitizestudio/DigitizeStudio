@@ -74,6 +74,7 @@ export function RoiCalculator() {
         {/* Left: Interactive Inputs */}
         <div
           style={{
+            minWidth: 0,
             background: "var(--color-white)",
             border: "1px solid var(--color-hairline)",
             borderRadius: "var(--radius-lg)",
@@ -177,6 +178,7 @@ export function RoiCalculator() {
         {/* Right: High-Contrast Live Output Card */}
         <div
           style={{
+            minWidth: 0,
             background: "var(--color-ink)",
             color: "var(--color-white)",
             borderRadius: "var(--radius-lg)",

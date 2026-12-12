@@ -66,7 +66,7 @@ export function Footer() {
             <p className="t-body" style={{ color: "rgba(255,255,255,0.72)", margin: 0 }}>
               Book a 20-minute teardown of your ad accounts, landing funnel, and attribution pipeline—transparent numbers, zero pitch deck.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", width: "100%" }}>
+            <div className="cta-row">
               <Button
                 variant="inverted"
                 rightLabel="FREE AUDIT"

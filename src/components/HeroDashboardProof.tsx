@@ -235,7 +235,8 @@ export function HeroDashboardProof() {
             }}
           >
             {/* Left: Real Campaign / Endpoint Breakdown Table */}
-            <div style={{ overflowX: "auto" }}>
+            <div style={{ minWidth: 0, overflowX: "auto" }}>
+              <div style={{ minWidth: "46rem" }}>
               <div
                 style={{
                   display: "grid",
@@ -305,6 +306,7 @@ export function HeroDashboardProof() {
                   </span>
                 </div>
               ))}
+              </div>
             </div>
 
             {/* Right: Weekly Compounding Chart */}
