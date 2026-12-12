@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
           ],
           [
             "04 / Data Retention & Deletion",
-            "To request a copy or permanent deletion of any inquiry data submitted to Digitize Studio, email privacy@digitizestudio.co. Requests are processed within 5 business days.",
+            "To request a copy or permanent deletion of any inquiry data submitted to Digitize Studio, email digitizestudios@gmail.com. Requests are processed within 5 business days.",
           ],
         ].map(([heading, body]) => (
           <section key={heading} style={{ paddingBottom: "2.4rem", borderBottom: "1px solid var(--color-hairline)" }}>

@@ -93,7 +93,7 @@ export default function HomePage() {
       "14. 8 core automated Klaviyo flows measured on strict 5-day click-only window",
       "",
       "Want our senior team to run this 28-point teardown on your live accounts?",
-      "Book a 20-min audit: https://digitizestudio.co/contact | hello@digitizestudio.co",
+      "Book a 20-min audit: https://digitizestudio.co/contact | digitizestudios@gmail.com",
     ].join("\n");
 
     const blob = new Blob([checklist], { type: "text/plain;charset=utf-8" });

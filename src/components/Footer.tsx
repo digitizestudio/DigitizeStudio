@@ -12,7 +12,7 @@ export function Footer() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("hello@digitizestudio.co").catch(() => {});
+    navigator.clipboard?.writeText("digitizestudios@gmail.com").catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -75,7 +75,7 @@ export function Footer() {
                 Book growth audit
               </Button>
               <Button variant="ghost-dark" onClick={handleCopyEmail}>
-                {copied ? "Copied hello@digitizestudio.co" : "Copy studio email"}
+                {copied ? "Copied digitizestudios@gmail.com" : "Copy studio email"}
               </Button>
             </div>
           </div>

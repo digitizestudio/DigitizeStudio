@@ -46,7 +46,7 @@ export function ContactClient() {
   };
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText("hello@digitizestudio.co").catch(() => {});
+    navigator.clipboard?.writeText("digitizestudios@gmail.com").catch(() => {});
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -356,8 +356,8 @@ export function ContactClient() {
               <div style={{ paddingBlock: "1.4rem", borderTop: "1px solid var(--color-hairline)" }}>
                 <dt className="t-tag" style={{ color: "var(--color-ink-40)" }}>NEW PARTNERSHIPS</dt>
                 <dd style={{ margin: "0.4rem 0 0", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-                  <a href="mailto:hello@digitizestudio.co" className="t-subtitle link-underline">
-                    hello@digitizestudio.co
+                  <a href="mailto:digitizestudios@gmail.com" className="t-subtitle link-underline">
+                    digitizestudios@gmail.com
                   </a>
                   <button type="button" className="ctrl-boxed" onClick={handleCopy}>
                     {copiedEmail ? "COPIED" : "COPY"}
@@ -368,7 +368,7 @@ export function ContactClient() {
               <div style={{ paddingBlock: "1.4rem", borderTop: "1px solid var(--color-hairline)" }}>
                 <dt className="t-tag" style={{ color: "var(--color-ink-40)" }}>AGENCY &amp; MEDIA PARTNERSHIPS</dt>
                 <dd className="t-body" style={{ margin: "0.4rem 0 0", color: "var(--color-ink)" }}>
-                  partners@digitizestudio.co
+                  digitizestudios@gmail.com
                 </dd>
               </div>
 

@@ -187,7 +187,7 @@ export async function POST(request: Request) {
       `Our senior media buyer and attribution lead will review your funnel and reply within 1 business day (24 hours) with concrete teardown notes and calendar details.`,
       ``,
       `— Digitize Studio`,
-      `hello@digitizestudio.co`,
+      `digitizestudios@gmail.com`,
     ].filter(Boolean);
 
     const clientRowsHtml = [
