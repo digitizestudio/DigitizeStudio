@@ -162,7 +162,96 @@ export async function POST(request: Request) {
       html,
     });
 
-    return NextResponse.json({ ok: true, refId });
+    // Send automatic confirmation email directly to the client via Gmail SMTP
+    const clientSubject = isAudit
+      ? `Confirmed: Your Digitize Studio Growth Audit (${refId})`
+      : `Received: Your Digitize Studio Growth Brief (${refId})`;
+
+    const clientPlainLines = [
+      `Hi ${name},`,
+      ``,
+      isAudit
+        ? `Your 20-minute Growth Audit with Digitize Studio is logged (${refId}).`
+        : `We have received your growth brief at Digitize Studio (${refId}).`,
+      ``,
+      `SUMMARY`,
+      website ? `Website: ${website}` : null,
+      budget ? `Monthly Budget: ${budget}` : null,
+      channels.length > 0 ? `Channels: ${channels.join(", ")}` : null,
+      bottleneck ? `Primary Focus: ${bottleneck}` : null,
+      body.bookingDay && body.bookingSlot
+        ? `Requested Call Slot: ${body.bookingDay} · ${body.bookingSlot}`
+        : null,
+      ``,
+      `What happens next:`,
+      `Our senior media buyer and attribution lead will review your funnel and reply within 1 business day (24 hours) with concrete teardown notes and calendar details.`,
+      ``,
+      `— Digitize Studio`,
+      `hello@digitizestudio.co`,
+    ].filter(Boolean);
+
+    const clientRowsHtml = [
+      ["Reference", refId],
+      website ? ["Website", website] : null,
+      budget ? ["Monthly Budget", budget] : null,
+      channels.length > 0 ? ["Channels", channels.join(" · ")] : null,
+      bottleneck ? ["Primary Focus", bottleneck] : null,
+      body.bookingDay && body.bookingSlot
+        ? ["Requested Slot", `${body.bookingDay} · ${body.bookingSlot}`]
+        : null,
+    ]
+      .filter((r): r is [string, string] => r !== null)
+      .map(
+        ([k, v]) => `
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid #e5e5e5;font-family:monospace;font-size:12px;color:#666;text-transform:uppercase;width:160px;">${escapeHtml(k)}</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #e5e5e5;font-family:Helvetica Neue,Arial,sans-serif;font-size:14px;color:#000;font-weight:600;">${escapeHtml(v)}</td>
+        </tr>`
+      )
+      .join("");
+
+    const clientHtml = `
+      <div style="background:#f6f6f6;padding:24px;font-family:Helvetica Neue,Arial,sans-serif;color:#111;">
+        <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #dcdcdc;border-radius:8px;overflow:hidden;">
+          <div style="background:#000000;color:#ffffff;padding:22px 24px;">
+            <div style="font-family:monospace;font-size:11px;letter-spacing:0.08em;color:#afff00;text-transform:uppercase;">
+              DIGITIZE STUDIO · CONFIRMATION (${refId})
+            </div>
+            <h1 style="margin:8px 0 0;font-size:20px;font-weight:700;color:#ffffff;">
+              ${isAudit ? "Your 20-Min Growth Audit Is Queued" : "We Received Your Growth Brief"}
+            </h1>
+          </div>
+          <div style="padding:24px;">
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#222;">
+              Hi ${escapeHtml(name)}, thanks for reaching out to Digitize Studio. Our senior growth lead is reviewing ${website ? escapeHtml(website) : "your inquiry"} and will reply within 24 hours.
+            </p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;">
+              ${clientRowsHtml}
+            </table>
+            <p style="margin:20px 0 0;font-family:monospace;font-size:11px;color:#666;">
+              Need to add context? Reply directly to this email.
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    let clientConfirmationSent = false;
+    try {
+      await transporter.sendMail({
+        from: `"Digitize Studio" <${smtpUser}>`,
+        to: `"${name.replace(/"/g, "")}" <${email}>`,
+        replyTo: toEmail,
+        subject: clientSubject,
+        text: clientPlainLines.join("\n"),
+        html: clientHtml,
+      });
+      clientConfirmationSent = true;
+    } catch (autoReplyErr) {
+      console.warn("Client auto-reply warning:", autoReplyErr);
+    }
+
+    return NextResponse.json({ ok: true, refId, clientConfirmationSent });
   } catch (err) {
     console.error("Contact email send error:", err);
     return NextResponse.json(
