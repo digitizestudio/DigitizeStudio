@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import { StudioProvider } from "@/context/StudioContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -31,6 +32,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </StudioProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
